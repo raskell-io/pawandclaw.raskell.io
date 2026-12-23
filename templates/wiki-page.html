@@ -1,7 +1,6 @@
 {% extends "wiki.html" %}
-{% import "wiki-macros.html" as w %}
 {#- A hand-written wiki article, with its table of contents -#}
-{%- block crumbs %}{{ w::crumbs(section=page.title) }}{% endblock %}
+{%- block crumbs %}{{<w.crumbs section={page.title} />}}{% endblock %}
 {%- block heading %}{{ page.title }}{% endblock %}
 {%- block lead %}{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}{% endblock %}
 

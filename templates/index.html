@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
 {% block body_class %}home{% endblock %}
 {% block jsonld %}
     <script type="application/ld+json">
@@ -79,27 +78,27 @@
         <p class="section-lead">You and your rival take turns, one day at a time. On yours, every unit gets one order.</p>
         <ol class="turns">
             <li class="card">
-                {{ m::unit(faction="western", asset="recon", label="Outrider") }}
+                {{<m.unit faction="western" asset="recon" label="Outrider" />}}
                 <h3>Move</h3>
                 <p>Each unit moves once, as far as its legs, wheels or wings and the terrain allow.</p>
             </li>
             <li class="card">
-                {{ m::unit(faction="western", asset="siege", label="Catapult") }}
+                {{<m.unit faction="western" asset="siege" label="Catapult" />}}
                 <h3>Attack</h3>
                 <p>Unit matchups, health and terrain cover decide the damage. Survivors strike back.</p>
             </li>
             <li class="card">
-                {{ m::unit(faction="western", asset="scout", label="Militia") }}
+                {{<m.unit faction="western" asset="scout" label="Militia" />}}
                 <h3>Capture</h3>
                 <p>Foot soldiers take outposts and workshops. Every property pays funds each day.</p>
             </li>
             <li class="card">
-                {{ m::unit(faction="western", asset="ironclad", label="Charger") }}
+                {{<m.unit faction="western" asset="ironclad" label="Charger" />}}
                 <h3>Build</h3>
                 <p>Spend those funds at workshops, docks and roosts for fresh units.</p>
             </li>
             <li class="card">
-                {{ m::unit(faction="southern", asset="scout", label="Enemy militia") }}
+                {{<m.unit faction="southern" asset="scout" label="Enemy militia" />}}
                 <h3>End turn</h3>
                 <p>Then the enemy commander moves. Take their headquarters, or rout their army, to win.</p>
             </li>
@@ -115,8 +114,8 @@
             {%- for faction in factions %}
             <article class="card faction" style="--faction: {{ faction.color }}">
                 <div class="faction-units">
-                    {{ m::unit(faction=faction.id, asset="scout", label=faction.name ~ " militia") }}
-                    {{ m::unit(faction=faction.id, asset="ironclad", label=faction.name ~ " charger") }}
+                    {{<m.unit faction={faction.id} asset="scout" label={faction.name ~ " militia"} />}}
+                    {{<m.unit faction={faction.id} asset="ironclad" label={faction.name ~ " charger"} />}}
                 </div>
                 <h3>{{ faction.name }}</h3>
                 <p>{{ faction.description }}</p>
@@ -169,12 +168,12 @@
         <h2 class="section-title">From the field</h2>
         <p class="section-lead">Straight from the game, as it runs in your browser.</p>
         <div class="gallery">
-            {{ m::shot(name="super-power", alt="Bandit's Super CO Power, Midnight Raid, sweeps across the board", caption="Midnight Raid! A Super CO Power can turn a battle in one move.") }}
-            {{ m::shot(name="muster", alt="The Muster Troops menu at a workshop: militia, halberdier, outrider, caravan and supply cart", caption="Muster troops at workshops, docks and roosts.") }}
-            {{ m::shot(name="commander", alt="Bandit's commander card: abilities, CO Power and Super CO Power", caption="Every commander's strengths and powers, one button away.") }}
-            {{ m::shot(name="intro-faceoff", alt="The opening intro: Bandit of the Western Frontier faces Grimjaw of the Northern Realm", caption="The opening: Bandit against Grimjaw.") }}
-            {{ m::shot(name="intro-parade", alt="The opening intro: the Western Frontier's commanders rush across a slanted band", caption="Each army's commanders rush in, in time with the intro song.") }}
-            {{ m::shot(name="diorama", alt="A close view of the title screen's skirmish, a unit struck mid-battle", caption="Behind the title screen, a skirmish never stops.") }}
+            {{<m.shot name="super-power" alt="Bandit's Super CO Power, Midnight Raid, sweeps across the board" caption="Midnight Raid! A Super CO Power can turn a battle in one move." />}}
+            {{<m.shot name="muster" alt="The Muster Troops menu at a workshop: militia, halberdier, outrider, caravan and supply cart" caption="Muster troops at workshops, docks and roosts." />}}
+            {{<m.shot name="commander" alt="Bandit's commander card: abilities, CO Power and Super CO Power" caption="Every commander's strengths and powers, one button away." />}}
+            {{<m.shot name="intro-faceoff" alt="The opening intro: Bandit of the Western Frontier faces Grimjaw of the Northern Realm" caption="The opening: Bandit against Grimjaw." />}}
+            {{<m.shot name="intro-parade" alt="The opening intro: the Western Frontier's commanders rush across a slanted band" caption="Each army's commanders rush in, in time with the intro song." />}}
+            {{<m.shot name="diorama" alt="A close view of the title screen's skirmish, a unit struck mid-battle" caption="Behind the title screen, a skirmish never stops." />}}
         </div>
     </div>
 </section>
@@ -184,14 +183,14 @@
         <h2 class="section-title">{{ commanders | length }} commanders</h2>
         <p class="section-lead">Each brings everyday strengths, a CO Power and a Super CO Power that can turn a battle in one move.</p>
         <div class="lineup lineup-all">
-            {%- for co in commanders | filter(attribute="figure", value=true) %}
-            {%- set faction = factions | filter(attribute="id", value=co.faction) | first %}
-            <a href="/commanders/{{ co.id | replace(from="_", to="-") }}/" title="{{ co.name }}, {{ faction.name }}" style="--faction: {{ faction.color }}">{{ m::figure(id=co.id, name=co.name) }}</a>
+            {%- for co in [x for x in commanders if x.figure == true] %}
+            {%- set faction = [x for x in factions if x.id == co.faction] | first %}
+            <a href="/commanders/{{ co.id | replace(from="_", to="-") }}/" title="{{ co.name }}, {{ faction.name }}" style="--faction: {{ faction.color }}">{{<m.figure id={co.id} name={co.name} />}}</a>
             {%- endfor %}
         </div>
         <div class="portrait-row">
             {%- for co in commanders %}
-            <a href="/commanders/{{ co.id | replace(from="_", to="-") }}/" title="{{ co.name }}">{{ m::portrait(id=co.id, name=co.name, size="sm") }}</a>
+            <a href="/commanders/{{ co.id | replace(from="_", to="-") }}/" title="{{ co.name }}">{{<m.portrait id={co.id} name={co.name} size="sm" />}}</a>
             {%- endfor %}
         </div>
         <p class="center"><a class="btn btn-ghost" href="/commanders/">Meet the commanders</a></p>

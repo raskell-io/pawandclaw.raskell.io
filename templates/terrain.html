@@ -1,6 +1,5 @@
 {% extends "wiki.html" %}
-{% import "wiki-macros.html" as w %}
-{%- block crumbs %}{{ w::crumbs(section="Terrain") }}{% endblock %}
+{%- block crumbs %}{{<w.crumbs section="Terrain" />}}{% endblock %}
 {%- block heading %}{{ page.title }}{% endblock %}
 {%- block lead %}<p class="lead">{{ page.description }}</p>{% endblock %}
 
@@ -16,7 +15,7 @@
         <section class="terrain-entry" id="{{ t.id }}">
             <img src="/sprites/terrain/{{ t.id }}.png" alt="" width="64" height="64">
             <div>
-                <h3>{{ t.name }} {{ w::defense_stars(count=t.defense) }}</h3>
+                <h3>{{ t.name }} {{<w.defense_stars count={t.defense} />}}</h3>
                 <p>{{ t.description }}.</p>
                 <p class="facts">
                     <span>{{ t.defense }} defense star{% if t.defense != 1 %}s{% endif %}</span>
@@ -41,7 +40,7 @@
         </thead>
         <tbody>
             {%- for t in terrain %}
-            <tr><td>{{ w::terrain_link(id=t.id, name=t.name) }}</td>{% for m in t.moves %}<td class="num{% if m.cost >= 99 %} off{% endif %}">{% if m.cost >= 99 %}—{% else %}{{ m.cost }}{% endif %}</td>{% endfor %}</tr>
+            <tr><td>{{<w.terrain_link id={t.id} name={t.name} />}}</td>{% for m in t.moves %}<td class="num{% if m.cost >= 99 %} off{% endif %}">{% if m.cost >= 99 %}—{% else %}{{ m.cost }}{% endif %}</td>{% endfor %}</tr>
             {%- endfor %}
         </tbody>
     </table>
@@ -49,7 +48,7 @@
     <h3>Who moves how</h3>
     <ul class="class-list">
         {%- for m in first.moves %}
-        <li><b>{{ m.name }}:</b> {% for u in units | filter(attribute="move_type", value=m.type) %}{{ w::unit_link(id=u.id, name=u.name, asset=u.asset) }}{% endfor %}</li>
+        <li><b>{{ m.name }}:</b> {% for u in [x for x in units if x.move_type == m.type] %}{{<w.unit_link id={u.id} name={u.name} asset={u.asset} />}}{% endfor %}</li>
         {%- endfor %}
     </ul>
 </article>
