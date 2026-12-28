@@ -1,6 +1,5 @@
 {% extends "wiki.html" %}
-{% import "wiki-macros.html" as w %}
-{%- block crumbs %}{{ w::crumbs(section="Damage chart") }}{% endblock %}
+{%- block crumbs %}{{<w.crumbs section="Damage chart" />}}{% endblock %}
 {%- block heading %}{{ page.title }}{% endblock %}
 {%- block lead %}<p class="lead">{{ page.description }}</p>{% endblock %}
 
@@ -21,9 +20,9 @@
         <tbody>
             {%- for row in damage.rows %}
             <tr>
-                <th scope="row">{{ w::unit_link(id=row.id, name=row.name, asset=row.asset) }}</th>
+                <th scope="row">{{<w.unit_link id={row.id} name={row.name} asset={row.asset} />}}</th>
                 {%- for cell in row.cells %}
-                {%- set d = damage.units | nth(n=loop.index0) %}
+                {%- set d = damage.units[loop.index0] %}
                 {%- if cell %}
                 <td style="--v: {{ cell.best }}" title="{{ row.name }} vs {{ d.name }}:{% if cell.p %} primary {{ cell.p }}%{% endif %}{% if cell.s %} secondary {{ cell.s }}%{% endif %}">{{ cell.best }}</td>
                 {%- else %}

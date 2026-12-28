@@ -1,13 +1,12 @@
 {% extends "wiki.html" %}
-{% import "wiki-macros.html" as w %}
-{%- block crumbs %}{{ w::crumbs(section="Units", url="/units/", page=page.title) }}{% endblock %}
+{%- block crumbs %}{{<w.crumbs section="Units" url="/units/" page={page.title} />}}{% endblock %}
 {%- block heading %}{{ page.title }}{% endblock %}
 {%- block title_art %}
-{%- set u = load_data(path="data/units.json") | get(key="units") | filter(attribute="id", value=page.extra.id) | first %}
+{%- set u = [x for x in load_data(path="data/units.json") | get(key="units") if x.id == page.extra.id] | first %}
 <span class="sprite sprite-head" role="img" aria-label="{{ u.name }}" style="background-image: url('/sprites/units/western/{{ u.asset }}.png')"></span>
 {%- endblock %}
 {%- block lead %}
-{%- set u = load_data(path="data/units.json") | get(key="units") | filter(attribute="id", value=page.extra.id) | first %}
+{%- set u = [x for x in load_data(path="data/units.json") | get(key="units") if x.id == page.extra.id] | first %}
 <p class="lead">{{ u.description }}.</p>
 {%- endblock %}
 
@@ -15,7 +14,7 @@
 {%- set units = load_data(path="data/units.json") | get(key="units") %}
 {%- set terrain = load_data(path="data/terrain.json") | get(key="terrain") %}
 {%- set factions = load_data(path="data/factions.json") | get(key="factions") %}
-{%- set u = units | filter(attribute="id", value=page.extra.id) | first %}
+{%- set u = [x for x in units if x.id == page.extra.id] | first %}
 <article class="card article">
     <aside class="infobox">
         <p class="infobox-title">{{ u.name }}</p>
@@ -37,8 +36,8 @@
             {%- if u.capacity > 0 %}
             <tr><th>Carries</th><td>{{ u.capacity }} × {{ u.carries | join(sep=" or ") | lower }}</td></tr>
             {%- endif %}
-            <tr><th>Built at</th><td>{% for id in u.built_at %}{% set t = terrain | filter(attribute="id", value=id) | first %}{{ w::terrain_link(id=t.id, name=t.name) }}{% endfor %}</td></tr>
-            <tr><th>Resupplied at</th><td>{% for id in u.resupplied_at %}{% set t = terrain | filter(attribute="id", value=id) | first %}{{ w::terrain_link(id=t.id, name=t.name) }}{% endfor %}</td></tr>
+            <tr><th>Built at</th><td>{% for id in u.built_at %}{% set t = [x for x in terrain if x.id == id] | first %}{{<w.terrain_link id={t.id} name={t.name} />}}{% endfor %}</td></tr>
+            <tr><th>Resupplied at</th><td>{% for id in u.resupplied_at %}{% set t = [x for x in terrain if x.id == id] | first %}{{<w.terrain_link id={t.id} name={t.name} />}}{% endfor %}</td></tr>
         </table>
     </aside>
 
@@ -61,7 +60,7 @@
             {%- if u.primary and u.secondary %}<h3>{% if weapon == "primary" %}Primary weapon{% else %}Secondary weapon{% endif %}</h3>{% endif %}
             <ul class="bars">
                 {%- for t in u[weapon] %}
-                <li>{{ w::unit_link(id=t.id, name=t.name, asset=t.asset, faction="northern") }}<span class="bar" style="--v: {{ t.damage }}"><b>{{ t.damage }}%</b></span></li>
+                <li>{{<w.unit_link id={t.id} name={t.name} asset={t.asset} faction="northern" />}}<span class="bar" style="--v: {{ t.damage }}"><b>{{ t.damage }}%</b></span></li>
                 {%- endfor %}
             </ul>
         </div>
@@ -75,7 +74,7 @@
     <p>What hits the {{ u.name }} hardest, in base damage (the stronger of the attacker's weapons).</p>
     <ul class="bars">
         {%- for t in u.taken %}
-        <li>{{ w::unit_link(id=t.id, name=t.name, asset=t.asset, faction="northern") }}<span class="bar bar-threat" style="--v: {{ t.damage }}"><b>{{ t.damage }}%</b></span></li>
+        <li>{{<w.unit_link id={t.id} name={t.name} asset={t.asset} faction="northern" />}}<span class="bar bar-threat" style="--v: {{ t.damage }}"><b>{{ t.damage }}%</b></span></li>
         {%- endfor %}
     </ul>
     {%- else %}
@@ -92,7 +91,7 @@
 
     {%- if u.carried_by %}
     <h2 id="transport">Transport</h2>
-    <p>Can ride in: {% for id in u.carried_by %}{% set t = units | filter(attribute="id", value=id) | first %}{{ w::unit_link(id=t.id, name=t.name, asset=t.asset) }}{% endfor %}</p>
+    <p>Can ride in: {% for id in u.carried_by %}{% set t = [x for x in units if x.id == id] | first %}{{<w.unit_link id={t.id} name={t.name} asset={t.asset} />}}{% endfor %}</p>
     {%- endif %}
 
     <h2 id="commanders">Commanders</h2>
@@ -102,7 +101,7 @@
         <thead><tr><th>Commander</th><th>Effect</th></tr></thead>
         <tbody>
             {%- for c in u.commanders %}
-            <tr><td>{{ w::co_link(id=c.id, name=c.name) }}</td><td>{{ c.notes | join(sep=", ") }}</td></tr>
+            <tr><td>{{<w.co_link id={c.id} name={c.name} />}}</td><td>{{ c.notes | join(sep=", ") }}</td></tr>
             {%- endfor %}
         </tbody>
     </table>

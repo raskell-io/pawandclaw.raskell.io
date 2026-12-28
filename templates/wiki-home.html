@@ -1,6 +1,5 @@
 {% extends "wiki.html" %}
-{% import "wiki-macros.html" as w %}
-{%- block crumbs %}{{ w::crumbs() }}{% endblock %}
+{%- block crumbs %}{{<w.crumbs />}}{% endblock %}
 {%- block heading %}{{ page.title }}{% endblock %}
 {%- block lead %}<p class="lead">{{ page.description }}</p>{% endblock %}
 
@@ -40,17 +39,17 @@
     </a>
     <a class="card portal-card" href="/commanders/">
         <h2>Commanders</h2>
-        <p class="portal-art">{% for co in commanders | slice(end=7) %}<img class="mini-portrait" src="/sprites/portraits/{{ co.id }}.png" alt="" width="24" height="24">{% endfor %}</p>
+        <p class="portal-art">{% for co in commanders[:7] %}<img class="mini-portrait" src="/sprites/portraits/{{ co.id }}.png" alt="" width="24" height="24">{% endfor %}</p>
         <p>All {{ commanders | length }}, with every ability and power spelled out.</p>
     </a>
     <a class="card portal-card" href="/units/">
         <h2>Units</h2>
-        <p class="portal-art">{% for u in units | slice(end=7) %}<span class="mini-sprite" style="background-image: url('/sprites/units/western/{{ u.asset }}.png')"></span>{% endfor %}</p>
+        <p class="portal-art">{% for u in units[:7] %}<span class="mini-sprite" style="background-image: url('/sprites/units/western/{{ u.asset }}.png')"></span>{% endfor %}</p>
         <p>Stats, matchups, movement and which commanders change them.</p>
     </a>
     <a class="card portal-card" href="/terrain/">
         <h2>Terrain</h2>
-        <p class="portal-art">{% for t in terrain | slice(end=7) %}<img class="mini-icon" src="/sprites/terrain/{{ t.id }}.png" alt="" width="20" height="20">{% endfor %}</p>
+        <p class="portal-art">{% for t in terrain[:7] %}<img class="mini-icon" src="/sprites/terrain/{{ t.id }}.png" alt="" width="20" height="20">{% endfor %}</p>
         <p>Defense stars, movement costs, income and what each property builds.</p>
     </a>
     <a class="card portal-card" href="/damage/">

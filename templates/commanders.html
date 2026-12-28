@@ -1,7 +1,5 @@
 {% extends "wiki.html" %}
-{% import "wiki-macros.html" as w %}
-{% import "macros.html" as m %}
-{%- block crumbs %}{{ w::crumbs(section="Commanders") }}{% endblock %}
+{%- block crumbs %}{{<w.crumbs section="Commanders" />}}{% endblock %}
 {%- block heading %}{{ section.title }}{% endblock %}
 {%- block lead %}<p class="lead">{{ section.description }}</p>{% endblock %}
 
@@ -16,13 +14,13 @@
         {%- endfor %}
     </nav>
     {%- for faction in factions %}
-    {%- set army = commanders | filter(attribute="faction", value=faction.id) %}
+    {%- set army = [x for x in commanders if x.faction == faction.id] %}
     <h2 id="{{ faction.id }}" class="army-heading" style="--faction: {{ faction.color }}">{{ faction.name }}</h2>
-    {%- set figures = army | filter(attribute="figure", value=true) %}
+    {%- set figures = [x for x in army if x.figure == true] %}
     {%- if figures | length > 0 %}
     <div class="lineup lineup-card">
         {%- for co in figures %}
-        <a href="/commanders/{{ co.id | replace(from="_", to="-") }}/" title="{{ co.name }}">{{ m::figure(id=co.id, name=co.name) }}<span>{{ co.name }}</span></a>
+        <a href="/commanders/{{ co.id | replace(from="_", to="-") }}/" title="{{ co.name }}">{{<m.figure id={co.id} name={co.name} />}}<span>{{ co.name }}</span></a>
         {%- endfor %}
     </div>
     {%- endif %}
@@ -32,11 +30,11 @@
         <tbody>
             {%- for co in army %}
             <tr>
-                <td>{{ w::co_link(id=co.id, name=co.name) }}<br><small>{{ co.personality }}</small></td>
+                <td>{{<w.co_link id={co.id} name={co.name} />}}<br><small>{{ co.personality }}</small></td>
                 <td>{{ co.based_on }}</td>
                 <td>{% if co.abilities %}{{ co.abilities | join(sep="; ") }}{% else %}No strengths, no weaknesses{% endif %}</td>
-                <td>{% if co.power %}<b>{{ co.power.name }}</b> {{ w::stars(count=co.power.stars) }}<br>{{ co.power.description }}{% else %}—{% endif %}</td>
-                <td><b>{{ co.super_power.name }}</b> {{ w::stars(count=co.super_power.stars) }}<br>{{ co.super_power.description }}</td>
+                <td>{% if co.power %}<b>{{ co.power.name }}</b> {{<w.stars count={co.power.stars} />}}<br>{{ co.power.description }}{% else %}—{% endif %}</td>
+                <td><b>{{ co.super_power.name }}</b> {{<w.stars count={co.super_power.stars} />}}<br>{{ co.super_power.description }}</td>
             </tr>
             {%- endfor %}
         </tbody>

@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "wiki-macros.html" as w %}
 {#- The wiki's frame: a heading band with breadcrumbs, the contents sidebar, the article -#}
 {% block body_class %}wiki{% endblock %}
 {% block content %}
@@ -16,7 +15,7 @@
     </div>
 </section>
 <div class="wrap wiki-layout">
-    {{ w::sidebar(path=current_path) }}
+    {{<w.sidebar path={current_path} />}}
     <div class="wiki-main">
         {% block wiki %}{% endblock %}
         {% block pager %}{% endblock %}
